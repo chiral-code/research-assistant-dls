@@ -96,6 +96,6 @@ def model_warnings(L_m: float, d_m: float, q: float) -> list[str]:
                     "the decay at this angle, so single-angle lengths are biased. "
                     "Multi-angle data (extrapolate to q -> 0) is the fix.")
     if L_m > 1e-6:
-        msgs.append("Fibrils longer than ~1 um are often semi-flexible; a "
+        msgs.append("Fibrils longer than ~1 µm are often semi-flexible; a "
                     "worm-like-chain model may describe them better than a rigid rod.")
     return msgs

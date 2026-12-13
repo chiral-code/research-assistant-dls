@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "DLS Fibril Sizer: Rod-length estimation from dynamic light scattering"
+version: 0.1.0
+date-released: 2026-12-13
+authors:
+  - family-names: Christian
+    given-names: Ande
+repository-code: "https://github.com/chiral-code/research-assistant-dls"
+url: "https://github.com/chiral-code/research-assistant-dls"
+license: MIT
+abstract: >-
+  Python package and Streamlit app that estimates the length of fibrils and
+  other rod-like particles from dynamic light scattering data. It models
+  particles as rigid rods (Tirado and Garcia de la Torre diffusion with a
+  thin-rod form factor), fits raw intensity autocorrelation functions with
+  the rod diameter fixed from AFM or TEM, and flags when single-angle sizing
+  is unreliable.
+keywords:
+  - dynamic light scattering
+  - fibrils
+  - amyloid
+  - rod-like particles
+  - particle sizing
+  - hydrodynamics
+  - Streamlit

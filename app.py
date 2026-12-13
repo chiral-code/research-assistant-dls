@@ -37,13 +37,21 @@ INST = dict(theta_deg=theta, wavelength_m=wave_nm * 1e-9, n_medium=n_med,
             T=T, eta=eta)
 
 
+def note_metric(col, label, value, note):
+    """Metric with a grey note under it and no up/down arrow (older Streamlit falls back)."""
+    try:
+        col.metric(label, value, note, delta_color="off", delta_arrow="off")
+    except TypeError:
+        col.metric(label, value, note, delta_color="off")
+
+
 def show_warnings(L_m, d_m):
     for w in model_warnings(L_m, d_m, q):
         st.warning(w)
 
 
 def g2_plot(tau, series):
-    fig, ax = plt.subplots(figsize=(7, 3.6))
+    fig, ax = plt.subplots(figsize=(8, 3.0))
     for label, y, style in series:
         if style == "pts":
             ax.semilogx(tau * 1e6, y, ".", ms=3, alpha=0.6, label=label)
@@ -128,13 +136,13 @@ with tab_fit:
         st.pyplot(g2_plot(tau, [("data", g2, "pts"), ("rod fit", model, "line")]))
         plt.close("all")
         k = st.columns(5)
-        k[0].metric("Median length", f"{res.L_median_m * 1e6:.2f} µm",
-                    f"± {res.L_rel_err * 100:.1f}% (stat.)", delta_color="off")
+        note_metric(k[0], "Median length", f"{res.L_median_m * 1e6:.2f} µm",
+                    f"± {res.L_rel_err * 100:.1f}% (stat.)")
         k[1].metric("σ (ln L)", f"{res.sigma_ln:.2f}")
         k[2].metric("β", f"{res.beta:.2f}")
         k[3].metric("RMS residual", f"{res.rms_residual:.4f}")
-        k[4].metric("Sphere Z-avg (for comparison)", f"{cum.z_average_m * 1e9:.0f} nm",
-                    f"PDI {cum.pdi:.2f}", delta_color="off")
+        note_metric(k[4], "Sphere Z-avg", f"{cum.z_average_m * 1e9:.0f} nm",
+                    f"PDI {cum.pdi:.2f}")
         st.info("The ± is statistical only. It does not include diameter error "
                 "(a 2× diameter error shifts length ~15% for micron rods, ~30% "
                 "for 200 nm rods) or model error.")
@@ -160,8 +168,8 @@ with tab_sim:
     k = st.columns(3)
     k[0].metric("Instrument-style Z-avg", f"{cum.z_average_m * 1e9:.0f} nm")
     k[1].metric("PDI", f"{cum.pdi:.2f}")
-    k[2].metric("Rod mode on that Z-avg", f"{naive * 1e6:.2f} µm",
-                f"true median {L_um:.2f} µm", delta_color="off")
+    note_metric(k[2], "Rod mode on that Z-avg", f"{naive * 1e6:.2f} µm",
+                f"true median {L_um:.2f} µm")
     st.caption("Note how far the Z-average is from the real length. Intensity "
                "weighting and the form factor both shift it.")
 
