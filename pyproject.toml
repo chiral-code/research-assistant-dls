@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dlsfibril"
+version = "0.1.0"
+description = "Estimate fibril and rod lengths from dynamic light scattering data"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Ande Christian" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.30", "matplotlib>=3.7"]
+dev = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["dlsfibril"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
